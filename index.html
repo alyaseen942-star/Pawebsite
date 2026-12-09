@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Public Administration | YU</title>
+<style>
+:root{--navy:#0b2348;--navy2:#143764;--gold:#c9a45c;--ink:#17243a;--muted:#64748b;--paper:#f5f7fb;--line:#e3e8f0}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(120deg,#081b38,#153c69);color:white;padding:18px max(5vw,20px) 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px;max-width:1180px;margin:auto}.brand{font-weight:bold;letter-spacing:.4px}.brand small{display:block;color:#d9c18e;font-weight:normal}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:#eaf0f8;text-decoration:none;padding:7px 10px;border-radius:9px;font-size:13px}nav a:hover{background:#ffffff20}
+.hero{max-width:1180px;margin:55px auto 0}.eyebrow{color:#e3c681;font-size:14px}.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.25;margin:12px 0}.hero p{max-width:680px;color:#dbe5f2}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{border:0;border-radius:10px;padding:11px 17px;background:var(--gold);color:#14233b;font-weight:bold;cursor:pointer;text-decoration:none}.btn.secondary{background:#ffffff18;color:white;border:1px solid #ffffff55}
+main{max-width:1180px;margin:-25px auto 0;padding:0 18px 50px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat,.panel,.tile{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 7px 25px #12284a08}.stat strong{font-size:25px;color:var(--navy);display:block}.section{margin-top:38px}.section h2{font-size:24px;color:var(--navy);margin:0 0 5px}.sub{color:var(--muted);margin:0 0 17px;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.tile{color:inherit;text-decoration:none;transition:.15s}.tile:hover{transform:translateY(-2px);border-color:#c6a45f}.tile b{display:block;color:var(--navy);font-size:17px}.tile span{font-size:13px;color:var(--muted)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.filters input,.filters select,.field{border:1px solid var(--line);border-radius:10px;padding:11px;background:white;font:inherit;min-width:190px}
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.course{background:white;border:1px solid var(--line);border-radius:13px;padding:14px}.course strong{color:var(--navy)}.code{font-family:Arial,sans-serif;color:#a47d32;font-weight:bold;direction:ltr;display:inline-block}.course small{display:block;color:var(--muted);margin-top:5px}
+.year{border-right:5px solid var(--gold);padding-right:12px;margin:18px 0 10px;color:var(--navy)}
+.email-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.email{display:flex;justify-content:space-between;align-items:center;gap:8px;background:white;border:1px solid var(--line);border-radius:12px;padding:13px}.email a{color:#1b5b91;text-decoration:none;font-size:13px;direction:ltr}.copy{border:1px solid var(--line);background:#f8fafc;border-radius:8px;padding:6px 9px;cursor:pointer}
+.announcements{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.notice{background:white;border:1px solid var(--line);border-radius:14px;padding:15px}.notice em{font-size:12px;color:#a47d32;font-style:normal}.notice p{margin-bottom:0;color:var(--muted);font-size:14px}
+.calc{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.calc label{display:grid;gap:4px;font-size:13px;color:var(--muted)}.result{font-size:21px;font-weight:bold;color:var(--navy);margin-top:12px}
+footer{background:#081b38;color:#dbe5f2;padding:28px 18px;text-align:center}footer small{color:#b9c8d9}
+.admin{display:none}.admin.show{display:block}.admin-note{font-size:12px;color:#a15c16}
+@media(max-width:800px){.top{align-items:flex-start;flex-direction:column}.hero{margin-top:35px}.tiles,.course-grid,.announcements{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.stats,.tiles,.course-grid,.announcements,.email-grid{grid-template-columns:1fr}.hero{margin-top:25px}nav a{padding:5px 7px}.stat{padding:13px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header id="home">
+ <div class="top"><div class="brand">PUBLIC ADMINISTRATION <small>YARMOUK UNIVERSITY · كلية الأعمال</small></div>
+ <nav><a href="#about">عن القسم</a><a href="#plan">الخطة الدراسية</a><a href="#faculty">الدكاترة</a><a href="#summaries">الملخصات</a><a href="#news">الإعلانات</a><a href="#tools">الخدمات</a></nav></div>
+ <div class="hero"><div class="eyebrow">منصة طلاب قسم الإدارة العامة</div><h1>مستقبلك الإداري<br>يبدأ من هنا.</h1>
+ <p>مرجع طلابي يجمع الخطة الدراسية، المواد، بيانات أعضاء هيئة التدريس، والإعلانات والخدمات الأكاديمية في مكان واحد.</p>
+ <div class="actions"><a class="btn" href="#plan">استكشف الخطة الدراسية</a><a class="btn secondary" href="#faculty">دليل أعضاء هيئة التدريس</a></div></div>
+</header>
+<main>
+ <div class="stats"><div class="stat"><strong id="courseCount">—</strong>مادة مدرجة في الخطة المصورة</div><div class="stat"><strong>3</strong>ساعات لكل مادة (حسب إفادة الطلبة)</div><div class="stat"><strong>8</strong>عناوين بريد في الدليل المرسل</div></div>
+ <section class="section" id="about"><h2>عن المنصة</h2><p class="sub">إعداد وإشراف طلبة قسم الإدارة العامة – جامعة اليرموك</p><div class="panel">منصة طلابية مستقلة تهدف إلى تسهيل الوصول إلى المعلومات الأكاديمية والخدمات التي يحتاجها طلبة الإدارة العامة. لا تمثل هذه المنصة الموقع الرسمي للجامعة.</div></section>
+ <section class="section" id="plan"><h2>الخطة الدراسية</h2><p class="sub">المواد المستخرجة من الخطة الشجرية المرسلة. اضغط على المادة لعرض متطلباتها المسجلة في الرسم.</p>
+ <div class="filters"><input id="courseSearch" placeholder="ابحث باسم المادة أو رمزها..." aria-label="ابحث عن مادة"><select id="yearFilter"><option value="">كل السنوات / غير محدد</option><option>السنة الأولى</option><option>السنة الثانية</option><option>السنة الثالثة</option><option>السنة الرابعة</option></select></div>
+ <div id="courseList"></div></section>
+ 
+ <section class="section" id="summaries"><h2>ملخصات المواد</h2><p class="sub">ملفات دراسية مرفوعة من الطلبة، مرتبة حسب المادة والفصل.</p><div class="announcements"><article class="notice"><em>الإدارة الاستراتيجية في القطاع العام · PA 450</em><b>Chapter 6 — Strategy Formulation: Business Strategy</b><p>الفصل السادس: صياغة الاستراتيجية – استراتيجية الأعمال.</p><a class="btn" href="summaries/Chapter%206..pdf" target="_blank" rel="noopener">فتح / تحميل الفصل</a></article><article class="notice"><em>الإدارة الاستراتيجية في القطاع العام · PA 450</em><b>Chapter 11 — Strategy Implementation: Staffing and Directing</b><p>الفصل الحادي عشر: تنفيذ الاستراتيجية – التوظيف والتوجيه.</p><a class="btn" href="summaries/Chapter%2011..pdf" target="_blank" rel="noopener">فتح / تحميل الفصل</a></article></div></section>
+ <section class="section" id="faculty"><h2>دليل أعضاء هيئة التدريس</h2><p class="sub">البريد الإلكتروني كما ورد في الملف المرسل.</p><div class="filters"><input id="facultySearch" placeholder="ابحث باسم الدكتور أو البريد..."></div><div class="email-grid" id="facultyList"></div></section>
+ <section class="section" id="news"><h2>الأخبار والإعلانات</h2><p class="sub">مساحة مخصصة لإعلانات التسجيل والامتحانات والأنشطة والفرص الطلابية.</p><div class="announcements" id="newsList"><article class="notice"><em>مساحة إعلانية</em><b>سيتم نشر الإعلانات هنا</b><p>ستظهر هنا أخبار القسم والتنويهات بعد تزويد فريق الموقع بالمحتوى.</p></article></div></section>
+ <section class="section" id="tools"><h2>خدمات الطالب</h2><div class="tiles"><a class="tile" href="#plan"><b>الخطة الشجرية</b><span>تصفح المواد ومتطلباتها السابقة</span></a><a class="tile" href="#faculty"><b>إيميلات الدكاترة</b><span>ابحث وانسخ البريد الإلكتروني</span></a><div class="tile"><b>حاسبة المعدل التقديرية</b><span>أدخل العلامات والساعات لحساب معدل فصلي تقريبي</span></div></div>
+ <div class="panel" style="margin-top:14px"><h3 style="margin-top:0">حاسبة المعدل الفصلي</h3><div class="calc"><label>مجموع النقاط (مثلاً 3.0 × ساعات المادة)<input class="field" id="points" type="number" min="0" step=".01" placeholder="مثال: 36"></label><label>مجموع الساعات<input class="field" id="hours" type="number" min="1" step="1" placeholder="مثال: 12"></label><button class="btn" onclick="calc()">احسب المعدل</button></div><div class="result" id="calcResult" aria-live="polite"></div><small class="sub">هذه حاسبة عامة؛ أدخل مجموع النقاط المحتسبة وفق نظام الجامعة.</small></div></section>
+ <section class="section"><h2>لوحة فريق الطلبة</h2><p class="sub">دخول مخصص لأعضاء الفريق المخوّلين. الإعلانات المنشورة تحفظ في قاعدة بيانات المنصة.</p><div class="panel" id="teamPanel"><div id="authBox"><p>سجّل الدخول بحساب الفريق الذي أنشأه مسؤول المنصة.</p><div class="filters"><input class="field" id="teamEmail" type="email" placeholder="البريد الإلكتروني"><input class="field" id="teamPassword" type="password" placeholder="كلمة المرور"></div><button class="btn" id="loginBtn" onclick="teamLogin()">تسجيل الدخول</button><p class="admin-note" id="authMessage" aria-live="polite"></p></div><div id="teamTools" hidden><p id="teamWelcome"></p><div id="editorControls"><div class="filters"><input class="field" id="newsTitle" placeholder="عنوان الإعلان"><input class="field" id="newsBody" placeholder="نص الإعلان"></div><div class="actions"><button class="btn" onclick="saveAnnouncement()">نشر الإعلان</button></div><p class="admin-note" id="publishMessage" aria-live="polite"></p></div><button class="btn secondary" style="background:#e8edf5;color:#17365e;border:0" onclick="teamLogout()">تسجيل الخروج</button></div></div></section>
+</main>
+<footer><b>PUBLIC ADMINISTRATION | YU</b><br><small>إعداد وإشراف طلبة قسم الإدارة العامة – جامعة اليرموك<br>منصة طلابية مستقلة وليست موقعاً رسمياً للجامعة.</small></footer>
+<script>
+const courses=[
+["مبادئ في المحاسبة (1)","ACC 101","السنة الأولى",[]],["محاسبة الضرائب","ACC 361","غير محدد",["ACC 101"]],
+["إحصاء","SCC 171","السنة الأولى",[]],["أساليب البحث العلمي","PA 200","غير محدد",["SCC 171"]],["بحث تخرج","PA 490","غير محدد",["PA 200"]],
+["مبادئ في الاقتصاد الكلي","FE 101","السنة الأولى",[]],["إدارة المالية العامة","PA 240","غير محدد",["FE 101"]],["إدارة الموازنة العامة","PA 341","غير محدد",["PA 240"]],
+["مبادئ الإدارة (1)","BA 101","السنة الأولى",[]],["السلوك التنظيمي","PA 231","غير محدد",["BA 101"]],["التحليل الكمي (1)","BA 213","غير محدد",["BA 101"]],["إدارة الموارد البشرية","PA 310","غير محدد",["BA 101"]],["إدارة الأداء","PA 413","غير محدد",["PA 310"]],["قضايا معاصرة في الإدارة العامة","PA 451","غير محدد",["PA 413"]],
+["تطبيقات الحاسوب في الإدارة العامة","PA 340","غير محدد",[]],["أخلاقيات الوظيفة العامة","PA 250","غير محدد",["PA 340"]],["إدارة المشتريات واللوازم الحكومية","PA 360","غير محدد",["PA 250"]],["نظرية اتخاذ القرارات","PA 422","غير محدد",["PA 340"]],
+["الإدارة العامة في الأردن","PA 130","غير محدد",[]],["الإدارة المحلية","PA 432","غير محدد",["PA 130"]],
+["القانون الإداري","LAW 161","السنة الأولى",[]],["أسس الإدارة العامة","PA 234","غير محدد",["LAW 161"]],["تصميم المنظمات","PA 433","غير محدد",["PA 234"]],["السياسات العامة","PA 320","غير محدد",["PA 234"]],
+["الإدارة الاستراتيجية في القطاع العام","PA 450","غير محدد",["BA 101","PA 130"]],["إدارة المشاريع","PA 321","غير محدد",["PA 240","PA 320"]]
+];
+const faculty=[["د. سهم نوافلة","sahem.n@yu.edu.jo"],["د. سيف العثامنة","seif.athamneh@yu.edu.jo"],["د. رامي طبايشات","rami.tbaishat@yu.edu.jo"],["د. عنان أبو حمور","anan.abuhummour@yu.edu.jo"],["د. تمارا يعقوب","tamara@yu.edu.jo"],["د. شاكر العدوان","shaker@yu.edu.jo"],["د. نور القرعان","nor@yu.edu.jo"],["د. علي المستريحي","ali.mistarihi@yu.edu.jo"]];
+document.getElementById('courseCount').textContent=courses.length;
+function renderCourses(){let q=document.getElementById('courseSearch').value.trim().toLowerCase(), y=document.getElementById('yearFilter').value;let list=courses.filter(c=>(!q||(c[0]+c[1]).toLowerCase().includes(q))&&(!y||c[2]===y));document.getElementById('courseList').innerHTML=list.length?'<div class="course-grid">'+list.map(c=>`<article class="course"><strong>${c[0]}</strong><br><span class="code">${c[1]}</span><small>3 ساعات معتمدة · ${c[2]}</small><small>المتطلب السابق: ${c[3].length?c[3].join('، '):'غير مذكور في الرسم'}</small></article>`).join('')+'</div>':'<p>لا توجد نتائج مطابقة.</p>'}
+function renderFaculty(){let q=document.getElementById('facultySearch').value.trim().toLowerCase();document.getElementById('facultyList').innerHTML=faculty.filter(x=>(x[0]+x[1]).toLowerCase().includes(q)).map(x=>`<div class="email"><div><b>${x[0]}</b><br><a href="mailto:${x[1]}">${x[1]}</a></div><button class="copy" onclick="navigator.clipboard.writeText('${x[1]}').then(()=>this.textContent='تم النسخ')">نسخ</button></div>`).join('')}
+function calc(){let p=Number(document.getElementById('points').value),h=Number(document.getElementById('hours').value);document.getElementById('calcResult').textContent=h>0&&p>=0?'المعدل: '+(p/h).toFixed(2):'أدخل مجموع النقاط والساعات بشكل صحيح.'}
+document.getElementById('courseSearch').addEventListener('input',renderCourses);document.getElementById('yearFilter').addEventListener('change',renderCourses);document.getElementById('facultySearch').addEventListener('input',renderFaculty);renderCourses();renderFaculty();
+</script>
+
+<script>
+// Public browser configuration. Security is enforced by Supabase Row Level Security policies.
+const SUPABASE_URL = 'https://azrivnlygvewvuvumvra.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Xs-PzdjsUrf8wdqTvUOi2w_Zm_xSn3l';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let currentTeamRole = null;
+const authMessage = document.getElementById('authMessage');
+const publishMessage = document.getElementById('publishMessage');
+function safeText(value){ return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function formatDate(value){ try { return new Date(value).toLocaleDateString('ar-JO'); } catch { return ''; } }
+function showAuthState(user, role){
+  currentTeamRole = role;
+  document.getElementById('authBox').hidden = !!user;
+  document.getElementById('teamTools').hidden = !user;
+  document.getElementById('editorControls').hidden = !user || !['admin','editor'].includes(role);
+  if(user) document.getElementById('teamWelcome').textContent = `تم تسجيل الدخول: ${user.email} — الصلاحية: ${role==='admin'?'مدير':role==='editor'?'محرر':'مشاهدة فقط'}`;
+}
+async function loadAnnouncements(){
+  const box = document.getElementById('newsList');
+  const {data,error} = await sb.from('announcements').select('id,title,content,created_at').order('created_at',{ascending:false}).limit(50);
+  if(error){ console.error(error); return; }
+  if(!data || data.length===0){ box.innerHTML='<article class="notice"><em>الإعلانات</em><b>لا توجد إعلانات منشورة حالياً</b><p>ستظهر الإعلانات الجديدة هنا بعد نشرها من فريق الطلبة.</p></article>'; return; }
+  box.innerHTML = data.map(n=>`<article class="notice"><em>${formatDate(n.created_at)}</em><b>${safeText(n.title)}</b><p>${safeText(n.content)}</p></article>`).join('');
+}
+async function teamLogin(){
+  const email=document.getElementById('teamEmail').value.trim();
+  const password=document.getElementById('teamPassword').value;
+  authMessage.textContent='جارٍ التحقق من بيانات الدخول…';
+  const {data,error}=await sb.auth.signInWithPassword({email,password});
+  if(error){authMessage.textContent='تعذّر تسجيل الدخول. تأكد من الحساب وكلمة المرور.';return;}
+  const {data:profile,error:profileError}=await sb.from('team_profiles').select('role').eq('id',data.user.id).maybeSingle();
+  if(profileError || !profile || !['admin','editor','viewer'].includes(profile.role)){
+    await sb.auth.signOut(); authMessage.textContent='هذا الحساب غير مضاف إلى فريق إدارة الموقع. راجع مسؤول المنصة.'; return;
+  }
+  authMessage.textContent=''; showAuthState(data.user,profile.role);
+}
+async function teamLogout(){ await sb.auth.signOut(); showAuthState(null,null); }
+async function saveAnnouncement(){
+  if(!currentTeamRole || !['admin','editor'].includes(currentTeamRole)){publishMessage.textContent='ليس لديك صلاحية النشر.';return;}
+  const title=document.getElementById('newsTitle').value.trim();
+  const body=document.getElementById('newsBody').value.trim();
+  if(!title || !body){publishMessage.textContent='أدخل عنوان الإعلان ونصه.';return;}
+  publishMessage.textContent='جارٍ نشر الإعلان…';
+  const {error}=await sb.from('announcements').insert({title,content:body});
+  if(error){console.error(error);publishMessage.textContent='لم يتم النشر. تأكد من تنفيذ إعداد قاعدة البيانات وسياسات الأمان.';return;}
+  document.getElementById('newsTitle').value=''; document.getElementById('newsBody').value='';
+  publishMessage.textContent='تم نشر الإعلان بنجاح.'; await loadAnnouncements();
+}
+(async function initSupabase(){
+  await loadAnnouncements();
+  const {data:{session}}=await sb.auth.getSession();
+  if(session){
+    const {data:profile}=await sb.from('team_profiles').select('role').eq('id',session.user.id).maybeSingle();
+    if(profile && ['admin','editor','viewer'].includes(profile.role)) showAuthState(session.user,profile.role);
+    else await sb.auth.signOut();
+  }
+  sb.auth.onAuthStateChange(async (_event,session)=>{
+    if(!session){showAuthState(null,null);return;}
+    const {data:profile}=await sb.from('team_profiles').select('role').eq('id',session.user.id).maybeSingle();
+    if(profile && ['admin','editor','viewer'].includes(profile.role)) showAuthState(session.user,profile.role);
+    else {await sb.auth.signOut();showAuthState(null,null);}
+  });
+})();
+</script>
+
+</body></html>
